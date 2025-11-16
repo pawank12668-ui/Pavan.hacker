@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pawan Multi-Tool Pro</title>
+
+<!-- Styles -->
+<style>
+:root{
+  --bg:#0d0d0d;
+  --panel:#1a1a1a;
+  --accent:#00ff9d;
+  --muted:#9be3d0;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI,Roboto,Arial,monospace;
+  background:var(--bg);
+  color:var(--accent);
+  -webkit-font-smoothing:antialiased;
+  padding:12px;
+}
+header{
+  text-align:center;
+  padding:14px;
+  background:#0b0b0b;
+  border-radius:8px;
+  font-size:20px;
+  color:var(--accent);
+  box-shadow:0 2px 0 rgba(0,0,0,0.6);
+}
+.menu{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:14px 0;
+  justify-content:center;
+}
+.tool-btn{
+  background:var(--panel);
+  color:var(--accent);
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(0,255,157,0.12);
+  min-width:140px;
+  text-align:center;
+  cursor:pointer;
+  font-weight:600;
+}
+.tool-btn:hover{background:var(--accent);color:#000}
+.container{
+  display:block;
+  margin-top:10px;
+}
+.panel{
+  background:rgba(0,0,0,0.45);
+  border:1px solid rgba(0,255,157,0.08);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:12px;
+}
+h2{color:#00e6e6;margin:6px 0 10px 0}
+input,textarea,select,button{font:inherit}
+input,textarea,select{
+  width:100%;
+  padding:8px;
+  background:#000;
+  color:var(--accent);
+  border:1px solid rgba(0,255,157,0.06);
+  border-radius:6px;
+  margin-top:6px;
+}
+small{color:var(--muted)}
+pre{white-space:pre-wrap;color:var(--muted);background:rgba(0,0,0,0.6);padding:8px;border-radius:6px}
+img{max-width:100%;border-radius:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.col{flex:1;min-width:180px}
+.canvas-wrap{width:100%;height:200px;background:#000;border-radius:6px;overflow:hidden}
+#qrImage{max-width:200px;margin-top:8px}
+.footer{font-size:12px;color:#7ff3d0;margin-top:10px;text-align:center}
+a.btn{display:inline-block;padding:8px 10px;border-radius:6px;background:var(--panel);color:var(--accent);text-decoration:none;border:1px solid rgba(0,255,157,0.06)}
+/* dark theme support class toggled by JS */
+.darkTheme{
+  background:#050505;
+  color:#0f0;
+}
+@media (min-width:900px){
+  .tool-btn{min-width:180px}
+}
+</style>
+
+</head>
+<body>
+
+<header>Pawan Multi-Tool Pro — Safe & Legal Toolkit</header>
+
+<div class="menu">
+  <div class="tool-btn" onclick="openTool('networkTools')">Network Tools</div>
+  <div class="tool-btn" onclick="openTool('deviceTools')">Device Tools</div>
+  <div class="tool-btn" onclick="openTool('securityTools')">Security Tools</div>
+  <div class="tool-btn" onclick="openTool('imageTools')">Image Tools</div>
+  <div class="tool-btn" onclick="openTool('textTools')">Text Tools</div>
+  <div class="tool-btn" onclick="openTool('fileTools')">File Tools</div>
+  <div class="tool-btn" onclick="openTool('developerTools')">Developer Tools</div>
+  <div class="tool-btn" onclick="openTool('extraTools')">Extras</div>
+</div>
+
+<div class="container">
+
+  <!-- NETWORK TOOLS -->
+  <section id="networkTools" class="panel" style="display:none">
+    <h2>Network Tools</h2>
+
+    <div class="panel">
+      <h3>Public IP Finder</h3>
+      <button class="btn" onclick="getIP()">Get My IP</button>
+      <pre id="ipResult">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>DNS Lookup (Google DNS API)</h3>
+      <input id="dnsInput" placeholder="example.com">
+      <div style="margin-top:8px">
+        <button class="btn" onclick="dnsLookup()">Lookup</button>
+      </div>
+      <pre id="dnsOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Ping Tester (basic)</h3>
+      <small>Note: browser ping is approximated by measuring fetch roundtrip to https://<host></small>
+      <input id="pingHost" placeholder="example.com">
+      <div style="margin-top:8px"><button class="btn" onclick="pingTest()">Ping</button></div>
+      <pre id="pingResult">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Internet Speed Test (Download sample)</h3>
+      <small>Uses a public test file. Network & CORS dependent.</small>
+      <div style="margin-top:8px"><button class="btn" onclick="speedTest()">Start Download Speed Test</button></div>
+      <pre id="speedResult">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Port Checker (simple)</h3>
+      <small>Browser limitation: Many ports blocked or require CORS. This attempts HTTPS connection.</small>
+      <input id="portHost" placeholder="example.com">
+      <input id="portNumber" placeholder="Port (e.g., 443)">
+      <div style="margin-top:8px"><button class="btn" onclick="checkPort()">Check Port</button></div>
+      <pre id="portStatus">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Network Info (Navigator connection)</h3>
+      <div style="margin-top:8px"><button class="btn" onclick="getNetworkInfo()">Show Info</button></div>
+      <pre id="netInfo">—</pre>
+    </div>
+  </section>
+
+  <!-- DEVICE TOOLS -->
+  <section id="deviceTools" class="panel" style="display:none">
+    <h2>Device Tools</h2>
+
+    <div class="panel">
+      <h3>Device Info</h3>
+      <div><button class="btn" onclick="showDeviceInfo()">Scan Device</button></div>
+      <pre id="deviceOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Battery Info</h3>
+      <div><button class="btn" onclick="showBattery()">Check Battery</button></div>
+      <pre id="batteryOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Vibration Test</h3>
+      <div><button class="btn" onclick="vibratePhone()">Vibrate</button></div>
+      <small>Works on supported mobile devices</small>
+    </div>
+
+    <div class="panel">
+      <h3>Flashlight Control</h3>
+      <div><button class="btn" onclick="toggleFlashlight()">Toggle Flashlight</button></div>
+      <pre id="flashStatus">Mobile-only: uses camera torch API if available (may not work in browsers).</pre>
+    </div>
+  </section>
+
+  <!-- SECURITY TOOLS -->
+  <section id="securityTools" class="panel" style="display:none">
+    <h2>Security Tools</h2>
+
+    <div class="panel">
+      <h3>Password Strength Checker</h3>
+      <input id="passwordInput" placeholder="Enter password">
+      <div style="margin-top:8px"><button class="btn" onclick="checkPasswordStrength()">Check Strength</button></div>
+      <pre id="passwordStrength">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Password Generator (12 chars)</h3>
+      <div><button class="btn" onclick="generatePassword()">Generate</button></div>
+      <pre id="generatedPassword">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Hash Generator (SHA-256)</h3>
+      <input id="hashInput" placeholder="Text to hash">
+      <div style="margin-top:8px"><button class="btn" onclick="generateHash()">Generate SHA-256</button></div>
+      <pre id="hashOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>AES-256 Encrypt / Decrypt (Passphrase)</h3>
+      <small>Implements AES-GCM via Web Crypto. Use for local file/text encryption only.</small>
+      <textarea id="aesText" placeholder="Text to encrypt/decrypt"></textarea>
+      <input id="aesPass" placeholder="Passphrase">
+      <div style="margin-top:8px">
+        <button class="btn" onclick="aesEncrypt()">Encrypt</button>
+        <button class="btn" onclick="aesDecrypt()">Decrypt</button>
+      </div>
+      <pre id="aesOutput">—</pre>
+    </div>
+  </section>
+
+  <!-- IMAGE TOOLS -->
+  <section id="imageTools" class="panel" style="display:none">
+    <h2>Image Tools</h2>
+
+    <div class="panel">
+      <h3>QR Code Generator</h3>
+      <input id="qrTextInput" placeholder="Text or URL">
+      <div style="margin-top:8px"><button class="btn" onclick="generateQR()">Generate QR</button></div>
+      <img id="qrImage" alt="">
+    </div>
+
+    <div class="panel">
+      <h3>QR Code Scanner (Camera)</h3>
+      <small>Uses browser camera and jsQR (if allowed). May not work in all browsers.</small>
+      <div style="margin-top:8px">
+        <button class="btn" onclick="startQRScanner()">Start Scanner</button>
+        <button class="btn" onclick="stopQRScanner()">Stop Scanner</button>
+      </div>
+      <video id="qrVideo" style="width:100%;max-height:240px;background:#000;margin-top:8px;" autoplay playsinline></video>
+      <pre id="qrScanResult">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>EXIF Metadata Reader</h3>
+      <input type="file" id="exifFileInput" accept="image/*">
+      <pre id="exifOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Reverse Image Search (Google / Bing)</h3>
+      <input id="imageURL" placeholder="Enter image URL (or upload then copy URL)">
+      <div style="margin-top:8px">
+        <button class="btn" onclick="reverseGoogleSearch()">Google</button>
+        <button class="btn" onclick="reverseBingSearch()">Bing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEXT TOOLS -->
+  <section id="textTools" class="panel" style="display:none">
+    <h2>Text Tools</h2>
+
+    <div class="panel">
+      <h3>Base64 Encode / Decode</h3>
+      <textarea id="b64Input" placeholder="Text"></textarea>
+      <div style="margin-top:8px">
+        <button class="btn" onclick="encodeBase64()">Encode</button>
+        <button class="btn" onclick="decodeBase64()">Decode</button>
+      </div>
+      <pre id="b64Output">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>URL Encode / Decode</h3>
+      <textarea id="urlTextInput" placeholder="URL or text"></textarea>
+      <div style="margin-top:8px">
+        <button class="btn" onclick="encodeURL()">Encode</button>
+        <button class="btn" onclick="decodeURL()">Decode</button>
+      </div>
+      <pre id="urlOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Text to Speech</h3>
+      <textarea id="ttsInput" placeholder="Enter text"></textarea>
+      <div style="margin-top:8px"><button class="btn" onclick="speakText()">Speak</button></div>
+    </div>
+  </section>
+
+  <!-- FILE TOOLS -->
+  <section id="fileTools" class="panel" style="display:none">
+    <h2>File Tools</h2>
+
+    <div class="panel">
+      <h3>ZIP Creator (client-side)</h3>
+      <input type="file" id="zipFiles" multiple>
+      <div style="margin-top:8px">
+        <button class="btn" onclick="createZip()">Create ZIP</button>
+        <a id="zipDownload" class="btn" style="display:none" download="archive.zip">Download ZIP</a>
+      </div>
+      <pre id="zipStatus">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>File Size Calculator</h3>
+      <input type="file" id="fileSizeInput">
+      <div style="margin-top:8px"><button class="btn" onclick="calcFileSize()">Calculate</button></div>
+      <pre id="fileSizeOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>PDF Viewer</h3>
+      <input type="file" id="pdfInput" accept="application/pdf">
+      <div style="margin-top:8px"><iframe id="pdfViewer" style="width:100%;height:420px;border:none;background:#000"></iframe></div>
+    </div>
+  </section>
+
+  <!-- DEVELOPER TOOLS -->
+  <section id="developerTools" class="panel" style="display:none">
+    <h2>Developer Tools</h2>
+
+    <div class="panel">
+      <h3>JSON Formatter</h3>
+      <textarea id="jsonInput" placeholder="Paste JSON"></textarea>
+      <div style="margin-top:8px"><button class="btn" onclick="formatJSON()">Format JSON</button></div>
+      <pre id="jsonOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Code Formatter (basic)</h3>
+      <textarea id="codeInput" placeholder="Paste code"></textarea>
+      <div style="margin-top:8px"><button class="btn" onclick="formatCode()">Format</button></div>
+      <pre id="codeOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Color Picker</h3>
+      <input type="color" id="colorPicker" onchange="pickColor()">
+      <pre id="colorOutput">Selected Color: #000000</pre>
+    </div>
+  </section>
+
+  <!-- EXTRA TOOLS -->
+  <section id="extraTools" class="panel" style="display:none">
+    <h2>Extras</h2>
+
+    <div class="panel">
+      <h3>Fake Terminal (simulation)</h3>
+      <input id="termInput" placeholder="Type command (help)">
+      <div style="margin-top:8px"><button class="btn" onclick="runTerminal()">Run</button></div>
+      <pre id="termOutput">—</pre>
+    </div>
+
+    <div class="panel">
+      <h3>Matrix Animation</h3>
+      <div class="canvas-wrap"><canvas id="matrixCanvas" style="width:100%;height:200px;display:block"></canvas></div>
+      <div style="margin-top:8px"><button class="btn" onclick="startMatrix()">Start</button><button class="btn" onclick="stopMatrix()">Stop</button></div>
+    </div>
+
+    <div class="panel">
+      <h3>Theme Toggle</h3>
+      <div style="margin-top:8px"><button class="btn" onclick="toggleTheme()">Toggle Dark/Green Theme</button></div>
+    </div>
+
+    <div class="panel">
+      <h3>Notes (Auto-save)</h3>
+      <textarea id="notesInput" placeholder="Quick notes..." oninput="saveNotes()"></textarea>
+      <pre id="notesStatus">Saved locally in browser storage</pre>
+    </div>
+
+  </section>
+
+</div>
+
+<div class="footer">Made for educational purpose • No illegal features • Use responsibly</div>
+
+<!-- External libs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.0/jszip.min.js"></script>
+<!-- jsQR for QR scanning -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsqr/1.4.0/jsQR.min.js"></script>
+
+<!-- All functionality scripts -->
+<script>
+/* === Utility: open section === */
+function openTool(id){
+  document.querySelectorAll('section').forEach(s=>s.style.display='none');
+  const el = document.getElementById(id);
+  if(el) el.style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ==================== NETWORK TOOLS ==================== */
+// IP Finder
+function getIP(){
+  const out = document.getElementById('ipResult');
+  out.innerText = 'Fetching...';
+  fetch('https://ipapi.co/json/')
+    .then(r=>r.json())
+    .then(d=>{
+      out.innerText = `IP: ${d.ip}\nCountry: ${d.country_name}\nRegion: ${d.region}\nCity: ${d.city}\nISP: ${d.org}`;
+    })
+    .catch(e=>out.innerText='Error fetching IP');
+}
+
+// DNS Lookup (Google DNS)
+function dnsLookup(){
+  const domain = document.getElementById('dnsInput').value.trim();
+  const out = document.getElementById('dnsOutput');
+  if(!domain){ out.innerText='Enter domain'; return; }
+  out.innerText='Looking up...';
+  fetch(`https://dns.google/resolve?name=${encodeURIComponent(domain)}`)
+    .then(r=>r.json())
+    .then(d=> out.innerText = JSON.stringify(d,null,2))
+    .catch(()=> out.innerText='Lookup failed');
+}
+
+// Ping Test (approx)
+function pingTest(){
+  const host = document.getElementById('pingHost').value.trim();
+  const out = document.getElementById('pingResult');
+  if(!host){ out.innerText='Enter host'; return; }
+  out.innerText='Pinging...';
+  const start = performance.now();
+  fetch('https://'+host + '/', {mode:'no-cors'}).then(()=> {
+    const ms = Math.round(performance.now()-start);
+    out.innerText = `Ping: ${ms} ms (approx)`;
+  }).catch(()=> {
+    const ms = Math.round(performance.now()-start);
+    out.innerText = `Ping (attempt): ${ms} ms — host may not allow cross-origin requests`;
+  });
+}
+
+// Speed Test (download sample)
+function speedTest(){
+  const out = document.getElementById('speedResult');
+  out.innerText='Testing...';
+  // small test file - may be cached; replace with other URL if desired
+  const url = 'https://speed.hetzner.de/100MB.bin';
+  const start = performance.now();
+  fetch(url, {mode:'cors'}).then(r=>r.blob()).then(blob=>{
+    const ms = (performance.now()-start)/1000;
+    const sizeMB = blob.size/(1024*1024);
+    const speed = sizeMB / ms;
+    out.innerText = `Downloaded ${sizeMB.toFixed(2)} MB in ${ms.toFixed(2)} s — Speed ≈ ${speed.toFixed(2)} MB/s`;
+  }).catch(err=>{
+    out.innerText = 'Speed test failed (CORS or network).';
+  });
+}
+
+// Port Checker (very basic, many false negatives in browser)
+function checkPort(){
+  const host = document.getElementById('portHost').value.trim();
+  const port = document.getElementById('portNumber').value.trim();
+  const out = document.getElementById('portStatus');
+  if(!host||!port){ out.innerText='Enter host and port'; return; }
+  out.innerText='Checking... (browser-limited)';
+  fetch(`https://${host}:${port}/`, {mode:'no-cors'}).then(()=> out.innerText='Open (responded)').catch(()=> out.innerText='Closed / Blocked / No CORS response');
+}
+
+// Network info
+function getNetworkInfo(){
+  const info = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  document.getElementById('netInfo').innerText = info ? JSON.stringify(info, Object.keys(info),2) : 'Navigator connection API not supported';
+}
+
+/* ==================== DEVICE TOOLS ==================== */
+function showDeviceInfo(){
+  const out = document.getElementById('deviceOutput');
+  out.innerText = `User Agent: ${navigator.userAgent}\nRAM (approx): ${navigator.deviceMemory||'N/A'} GB\nCPU Cores: ${navigator.hardwareConcurrency||'N/A'}\nScreen: ${screen.width} x ${screen.height}`;
+}
+
+function showBattery(){
+  const out = document.getElementById('batteryOutput');
+  if(!navigator.getBattery){ out.innerText='Battery API not supported'; return; }
+  navigator.getBattery().then(b=>{
+    out.innerText = `Level: ${Math.round(b.level*100)}%\nCharging: ${b.charging}\nChargingTime: ${b.chargingTime}s\nDischargingTime: ${b.dischargingTime}s`;
+  }).catch(()=> out.innerText='Unable to read battery');
+}
+
+function vibratePhone(){
+  if(navigator.vibrate){ navigator.vibrate([200,100,200]); alert('Vibration triggered'); }
+  else alert('Vibration not supported on this device');
+}
+
+// Flashlight: best-effort using MediaStreamTrack applyConstraints (may not work in many browsers)
+let flashlightStream=null;
+async function toggleFlashlight(){
+  const status = document.getElementById('flashStatus');
+  if(flashlightStream){
+    flashlightStream.getTracks().forEach(t=>t.stop());
+    flashlightStream=null;
+    status.innerText='Flashlight turned OFF';
+    return;
+  }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const track = stream.getVideoTracks()[0];
+    const imageCapture = new ImageCapture ? new ImageCapture(track) : null;
+    // try torch constraint
+    try{
+      await track.applyConstraints({advanced:[{torch:true}]});
+      flashlightStream = stream;
+      status.innerText='Flashlight turned ON';
+    }catch(e){
+      // fallback: open camera preview (can't force torch)
+      document.getElementById('flashStatus').innerText='Torch not supported by browser/device';
+      stream.getTracks().forEach(t=>t.stop());
+    }
+  }catch(err){
+    status.innerText='Camera access denied or not available';
+  }
+}
+
+/* ==================== SECURITY TOOLS ==================== */
+function checkPasswordStrength(){
+  const p = document.getElementById('passwordInput').value||'';
+  let s = 0;
+  if(p.length>6) s++;
+  if(p.length>10) s++;
+  if(/[A-Z]/.test(p)) s++;
+  if(/[0-9]/.test(p)) s++;
+  if(/[^A-Za-z0-9]/.test(p)) s++;
+  const levels = ['Very Weak','Weak','Medium','Strong','Very Strong','Extremely Strong'];
+  document.getElementById('passwordStrength').innerText = levels[Math.min(s,levels.length-1)];
+}
+
+function generatePassword(){
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_-+=<>?";
+  let pass='';
+  for(let i=0;i<12;i++) pass += chars.charAt(Math.floor(Math.random()*chars.length));
+  document.getElementById('generatedPassword').innerText = pass;
+}
+
+async function generateHash(){
+  const text = document.getElementById('hashInput').value;
+  if(!text){ document.getElementById('hashOutput').innerText='Enter text'; return; }
+  const enc = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', enc);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map(b=>b.toString(16).padStart(2,'0')).join('');
+  document.getElementById('hashOutput').innerText = hashHex;
+}
+
+/* AES-GCM helper */
+async function deriveKey(password, salt) {
+  const enc = new TextEncoder();
+  const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey(
+    {name:'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256'},
+    keyMaterial,
+    {name:'AES-GCM', length:256},
+    true,
+    ['encrypt','decrypt']
+  );
+}
+
+async function aesEncrypt(){
+  const text = document.getElementById('aesText').value||'';
+  const pass = document.getElementById('aesPass').value||'';
+  if(!pass){ document.getElementById('aesOutput').innerText='Enter passphrase'; return; }
+  try{
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(pass, salt);
+    const enc = new TextEncoder().encode(text);
+    const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv: iv}, key, enc);
+    // combine salt+iv+cipher and return as base64
+    const combined = new Uint8Array(salt.byteLength + iv.byteLength + cipher.byteLength);
+    combined.set(salt,0); combined.set(iv,salt.byteLength); combined.set(new Uint8Array(cipher), salt.byteLength+iv.byteLength);
+    const b64 = btoa(String.fromCharCode(...combined));
+    document.getElementById('aesOutput').innerText = b64;
+  }catch(e){
+    document.getElementById('aesOutput').innerText = 'Encryption failed';
+  }
+}
+
+async function aesDecrypt(){
+  const b64 = document.getElementById('aesText').value||'';
+  const pass = document.getElementById('aesPass').value||'';
+  if(!b64||!pass){ document.getElementById('aesOutput').innerText='Provide base64 cipher in text field and passphrase'; return; }
+  try{
+    const combined = Uint8Array.from(atob(b64), c=>c.charCodeAt(0));
+    const salt = combined.slice(0,16);
+    const iv = combined.slice(16,28);
+    const cipher = combined.slice(28);
+    const key = await deriveKey(pass, salt);
+    const plainBuf = await crypto.subtle.decrypt({name:'AES-GCM', iv: iv}, key, cipher);
+    const dec = new TextDecoder().decode(plainBuf);
+    document.getElementById('aesOutput').innerText = dec;
+  }catch(e){
+    document.getElementById('aesOutput').innerText = 'Decryption failed (wrong passphrase or corrupted cipher)';
+  }
+}
+
+/* ==================== IMAGE TOOLS ==================== */
+// QR Generator
+function generateQR(){
+  const text = document.getElementById('qrTextInput').value || '';
+  if(!text){ alert('Enter text'); return; }
+  document.getElementById('qrImage').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(text);
+}
+
+/* QR Scanner using camera + jsQR */
+let qrStream=null;
+let qrScanInterval=null;
+async function startQRScanner(){
+  const video = document.getElementById('qrVideo');
+  const result = document.getElementById('qrScanResult');
+  if(qrStream) { result.innerText='Scanner already running'; return; }
+  try{
+    qrStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    video.srcObject = qrStream;
+    video.play();
+    const canvas = document.createElement('canvas');
+    qrScanInterval = setInterval(()=>{
+      if(video.readyState !== video.HAVE_ENOUGH_DATA) return;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video,0,0,canvas.width,canvas.height);
+      const imageData = ctx.getImageData(0,0,canvas.width,canvas.height);
+      const code = jsQR(imageData.data, canvas.width, canvas.height);
+      if(code){
+        result.innerText = 'QR: '+code.data;
+        stopQRScanner();
+      }
+    }, 250);
+  }catch(e){
+    result.innerText = 'Camera access denied or not supported';
+  }
+}
+
+function stopQRScanner(){
+  if(qrScanInterval) clearInterval(qrScanInterval);
+  if(qrStream){ qrStream.getTracks().forEach(t=>t.stop()); qrStream=null; }
+  document.getElementById('qrVideo').srcObject = null;
+}
+
+/* EXIF Reader */
+function readExifData(){
+  const f = document.getElementById('exifFileInput').files[0];
+  const out = document.getElementById('exifOutput');
+  if(!f){ out.innerText='Choose image file'; return; }
+  EXIF.getData(f, function(){
+    const tags = EXIF.getAllTags(this);
+    out.innerText = JSON.stringify(tags, null, 2);
+  });
+}
+
+/* Reverse image search helpers */
+function reverseGoogleSearch(){
+  const u = document.getElementById('imageURL').value.trim();
+  if(!u){ alert('Enter image URL'); return; }
+  window.open('https://images.google.com/searchbyimage?image_url='+encodeURIComponent(u), '_blank');
+}
+function reverseBingSearch(){
+  const u = document.getElementById('imageURL').value.trim();
+  if(!u){ alert('Enter image URL'); return; }
+  window.open('https://www.bing.com/images/search?q=imgurl:'+encodeURIComponent(u), '_blank');
+}
+
+/* ==================== TEXT TOOLS ==================== */
+function encodeBase64(){ try{ const t=document.getElementById('b64Input').value; document.getElementById('b64Output').innerText = btoa(t); }catch(e){ document.getElementById('b64Output').innerText='Encoding failed'; } }
+function decodeBase64(){ try{ const t=document.getElementById('b64Input').value; document.getElementById('b64Output').innerText = atob(t); }catch(e){ document.getElementById('b64Output').innerText='Decoding failed'; } }
+function encodeURL(){ document.getElementById('urlOutput').innerText = encodeURIComponent(document.getElementById('urlTextInput').value||''); }
+function decodeURL(){ try{ document.getElementById('urlOutput').innerText = decodeURIComponent(document.getElementById('urlTextInput').value||''); }catch(e){ document.getElementById('urlOutput').innerText='Decoding failed'; } }
+function speakText(){ const t=document.getElementById('ttsInput').value||''; if(!t){ alert('Enter text'); return; } const u=new SpeechSynthesisUtterance(t); speechSynthesis.speak(u); }
+
+/* ==================== FILE TOOLS ==================== */
+// ZIP Creator
+async function createZip(){
+  const files = document.getElementById('zipFiles').files;
+  const status = document.getElementById('zipStatus');
+  if(!files.length){ status.innerText='Select files first'; return; }
+  const zip = new JSZip();
+  for(let i=0;i<files.length;i++){ zip.file(files[i].name, files[i]); }
+  status.innerText='Generating zip...';
+  const content = await zip.generateAsync({type:'blob'});
+  const url = URL.createObjectURL(content);
+  const link = document.getElementById('zipDownload');
+  link.href = url; link.style.display='inline-block';
+  status.innerText='ZIP ready';
+}
+
+// File size
+function calcFileSize(){
+  const f = document.getElementById('fileSizeInput').files[0];
+  const out = document.getElementById('fileSizeOutput');
+  if(!f){ out.innerText='Choose file'; return; }
+  out.innerText = `${f.name} — ${(f.size/1024).toFixed(2)} KB`;
+}
+
+// PDF viewer
+document.getElementById('pdfInput').addEventListener('change', function(){
+  const f = this.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  document.getElementById('pdfViewer').src = url;
+});
+
+/* ==================== DEVELOPER TOOLS ==================== */
+function formatJSON(){
+  try{
+    const v = JSON.parse(document.getElementById('jsonInput').value);
+    document.getElementById('jsonOutput').innerText = JSON.stringify(v,null,2);
+  }catch(e){ document.getElementById('jsonOutput').innerText = 'Invalid JSON'; }
+}
+function formatCode(){
+  const c = document.getElementById('codeInput').value;
+  // basic: replace tabs with 2 spaces
+  document.getElementById('codeOutput').innerText = c.replace(/\t/g,'  ');
+}
+function pickColor(){ const v=document.getElementById('colorPicker').value; document.getElementById('colorOutput').innerText = 'Selected Color: '+v; }
+
+/* ==================== EXTRAS ==================== */
+// Terminal
+function runTerminal(){
+  const cmd = (document.getElementById('termInput').value||'').trim().toLowerCase();
+  let out='Unknown command — try help';
+  if(cmd==='help') out = 'Commands: help, time, clear';
+  if(cmd==='time') out = new Date().toString();
+  if(cmd==='clear'){ out=''; }
+  document.getElementById('termOutput').innerText = out;
+}
+
+// Matrix animation
+let matrixInterval=null;
+function startMatrix(){
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  const cols = Math.floor(canvas.width/16);
+  const y = new Array(cols).fill(0);
+  clearInterval(matrixInterval);
+  matrixInterval = setInterval(()=>{
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = '#0F0';
+    ctx.font = '14px monospace';
+    for(let i=0;i<cols;i++){
+      const text = String.fromCharCode(33 + Math.random()*94);
+      ctx.fillText(text, i*16, y[i]);
+      y[i] += 16;
+      if(y[i] > canvas.height) y[i] = 0;
+    }
+  },50);
+}
+function stopMatrix(){ clearInterval(matrixInterval); matrixInterval=null; }
+
+// Theme toggle
+function toggleTheme(){ document.body.classList.toggle('darkTheme'); }
+
+// Notes
+document.getElementById('notesInput').value = localStorage.getItem('pawan_notes') || '';
+function saveNotes(){ localStorage.setItem('pawan_notes', document.getElementById('notesInput').value || ''); document.getElementById('notesStatus').innerText = 'Saved'; }
+
+/* ==================== QR scanning helpers dependency check ==================== */
+// If jsQR is not loaded behavior will fail-safe
+if(typeof jsQR === 'undefined'){
+  console.warn('jsQR not found — QR scanning will not work');
+}
+
+/* ==================== Initialization: show first tool by default ==================== */
+openTool('networkTools');
+
+</script>
+
+</body>
+</html>
